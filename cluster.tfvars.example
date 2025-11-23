@@ -1,0 +1,26 @@
+networks = [{
+  name = "cluster-network",
+  ip = "192.168.200.202",
+  prefix = 24,
+  start = "192.168.200.150",
+  end = "192.168.200.200"
+}]
+
+server_ip = "192.168.200.201"
+
+machines = [
+  { name = "k3s-server",
+    network = "cluster-network",
+    role = "server",
+    ip = "192.168.200.201/31",
+    gateway = "192.168.200.202"
+    copies = 1 },
+  { name = "k3s-agent",
+    network = "cluster-network",
+    role = "agent",
+    ip = "192.168.200.0/24",
+    gateway = "192.168.200.202",
+    copies = 5 }
+]
+
+cloud_image = "<URL_TO_CLOUD_IMAGE_IN_QCOW2_FORMAT>"

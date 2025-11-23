@@ -1,0 +1,10 @@
+#cloud-config
+ssh_authorized_keys:
+  - ${ssh_key}
+runcmd:
+  %{ if role == "server" }
+  - [bash, "-c", 'curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="server" sh -s - --token ${token}']
+  %{ endif }
+  %{ if role == "agent" }
+  - [bash, "-c", 'curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="agent" sh -s - --token ${token} --server https://${server_ip}:6443']
+  %{ endif }

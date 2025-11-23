@@ -1,0 +1,7 @@
+*.tfstate
+*.tfstate.backup
+*.qcow2
+*.img
+*.tfvars
+.terraform/
+.terraform.lock.hcl
